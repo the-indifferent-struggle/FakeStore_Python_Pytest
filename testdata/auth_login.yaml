@@ -15,3 +15,11 @@ data:
     - "83r5^_"
   - - "MOR_2314" #用户名大小写
     - "83r5^_"
+
+method_test:
+  - method: "GET"
+    expected_status: 404
+  - method: "PUT"
+    expected_status: 404
+  - method: "DELETE"
+    expected_status: 404

@@ -1,0 +1,23 @@
+#判断不同请求方式返回的结果
+method_test:
+  #正常
+  - method: "GET"
+    expected_status: 200
+  #异常
+  - method: "POST"
+    expected_status: 404
+  - method: "PUT"
+    expected_status: 404
+  - method: "DELETE"
+    expected_status: 404
+
+#给其添加参数，判断是否能通过
+body_test:
+  - param: limit
+    value: 5
+    expected_status: 200
+  - param: abc
+    value: 123
+    expected_status: 404
+
+
