@@ -1,0 +1,74 @@
+add_test_case:
+  #正确情况
+  - case_name: "正确添加商品"
+    json:
+      id: "2"
+      title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+      price: 109.95
+      description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+      category: "men's clothing"
+      image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+    expected_status: 201
+
+#异常情况
+  - case_name: "缺少某个字段（title）"
+    json:
+      id: "2"
+      price: 109.95
+      description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+      category: "men's clothing"
+      image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+      expected_status: 400
+
+  - case_name: "价格为负数"
+    json:
+      id: "2"
+      title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+      price: -109.95
+      description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+      category: "men's clothing"
+      image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+    expected_status: 400
+
+  - case_name: "请求数据为空"
+    json:
+    expected_status: 400
+
+  - case_name: "title过长"
+    json:
+      id: "2"
+      title: "AAAAAABBBBBBCBBCBOAHSOODJOASJSJOJDOASOODJOAJDOJADJOAJDOJAOSSOJOOJOJAOJOJSOSJOJAOJSOJSOJSAOSJOSJOSJSOJOSOSJOSJOSJOSJOSJOSJOSOSOSJOSJOSJOSJOSJSOJOSJOSJOSJOSJ"
+      price: 109.95
+      description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+      category: "men's clothing"
+      image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+    expected_status: 400
+
+  - case_name: "image格式错误"
+    json:
+      id: "2"
+      title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+      price: 109.95
+      description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+      category: "men's clothing"
+      image:
+    expected_status: 400
+
+#不同请求方式
+add_test_method:
+  - method: "GET"
+    expected_status: 404
+  - method: "POST"
+    expected_status: 201
+  - method: "PUT"
+    expected_status: 404
+  - method: "DELETE"
+    expected_status: 404
+
+add_test_token:
+  - case_name: "有token"
+    token: "Token"
+    expected_status: 201
+  - case_name: "无token"
+    token: ""
+    expected_status: 404
