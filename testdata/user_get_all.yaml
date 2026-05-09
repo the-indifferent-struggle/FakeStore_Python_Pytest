@@ -1,0 +1,28 @@
+method_test:
+  - method: "POST"
+    expected_status: 201
+
+  - method: "GET"
+    expected_status: 200
+
+  - method: "PUT"
+    expected_status: 404
+
+  - method: "DELETE"
+    expected_status: 404
+
+params_test:
+  - case_name: "无参数获取所有用户信息"
+    params: {}
+    values: {}
+    expected_status: 200
+
+  - case_name: "有参数获取部分用户信息"
+    params: limit
+    values: 5
+    expected_status: 200
+
+  - case_name: "参数为字段"
+    params: abc
+    values:
+    expected_status: 404
