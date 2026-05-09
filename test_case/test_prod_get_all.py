@@ -53,10 +53,7 @@ class TestProd:
         }
         key = body_test["param"]
         value = body_test["value"]
-        params = {
-            "key":key,
-            "value":value
-        }
+        params = {key:value}
         r = requests.get(url=url,headers=headers,params=params,timeout=10)
         assert r.status_code == body_test["expected_status"]
 
