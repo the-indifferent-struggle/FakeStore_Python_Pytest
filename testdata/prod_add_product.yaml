@@ -71,4 +71,4 @@ add_test_token:
     expected_status: 201
   - case_name: "无token"
     token: ""
-    expected_status: 404
+    expected_status: 400

@@ -1,6 +1,3 @@
-from contextlib import nullcontext
-from logging import NullHandler
-
 import requests,pytest,yaml,os
 from config.conf_url import server_url
 
