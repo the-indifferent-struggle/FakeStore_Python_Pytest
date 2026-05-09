@@ -1,0 +1,43 @@
+method_test:
+  - method: "PUT"
+    expected_status: 200
+
+  - method: "GET"
+    expected_status: 405
+
+id_test:
+  - case_name: "更新ID为1的用户"
+    id: 1
+    body:
+      id: 2,
+      username: "5519116",
+      email: "123456",
+      password: "123456"
+    expected_status: 200
+
+  - case_name: "更新不存在的用户ID"
+    id: 999
+    body:
+      id: 2,
+      username: "5519116",
+      email: "123456",
+      password: "123456"
+    expected_status: 400
+
+  - case_name: "更新时缺少必填字段（username）"
+    id: 1
+    body:
+      id: 2,
+      email: "123456",
+      password: "123456"
+    expected_status: 400
+
+  - case_name: "更新时ID类型错误（字符串）"
+    id: "ABC"
+    body:
+      id: 2,
+      username: "5519116",
+      email: "123456",
+      password: "123456"
+    expected_status: 400
+
