@@ -5,7 +5,7 @@ method_test:
 
   - case_name: "使用POST方法删除(异常)"
     method: "POST"
-    expected_status: 400
+    expected_status: 404
 
 id_test:
   #正常
@@ -24,4 +24,4 @@ id_test:
 
   - case_name: "ID为空"
     id: ""
-    expected_status: 400
+    expected_status: 404
