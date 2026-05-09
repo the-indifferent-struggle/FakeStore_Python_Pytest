@@ -1,0 +1,43 @@
+case_test:
+  #正常
+  - case_name: "查询存在的商品 ID=1"
+    id: 1
+    expected_status: 200
+    expected_response: ["id","title","price","description","category","image","rating"]
+
+  #异常
+  #查询不存在的商品
+  - case_name: "ID=999"
+    id: 999
+    expected_status: 400
+    expected_response:
+
+  - case_name: "ID=0"
+    id: 0
+    expected_status: 400
+    expected_response:
+
+  - case_name: "ID=-1"
+    id: -1
+    expected_status: 400
+    expected_response:
+
+  - case_name: "ID包含字母"
+    id: "abc"
+    expected_status: 400
+    expected_response:
+
+  - case_name: "ID为浮点数"
+    id: 1.5
+    expected_status: 400
+    expected_response:
+
+method_test:
+  - method: "GET"
+    expected_status: 200
+  - method: "POST"
+    expected_status: 400
+  - method: "PUT"
+    expected_status: 400
+  - method: "DELETE"
+    expected_status: 400

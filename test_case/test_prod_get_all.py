@@ -37,9 +37,10 @@ class TestProd:
             jsonData = r.json()
             expect_keys = ["id","title","price","description","category","image"]
             assert len(jsonData) > 0 #判断返回的数据不为空
-            for jsonData_Dict in jsonData:
-                for key in expect_keys:
-                    assert key in jsonData_Dict.keys()
+            if len(jsonData) > 0:
+                for jsonData_Dict in jsonData:
+                    for key in expect_keys:
+                        assert key in jsonData_Dict.keys()
         else:
             assert r.status_code == method_test["expected_status"]
 
