@@ -1,0 +1,81 @@
+method_test:
+  - case_name: "正确更新购物车"
+    method: "PUT"
+    expected_status: 200
+
+  - case_name: "使用GET方法更新(异常)"
+    method: "GET"
+    expected_status: 405
+
+body_test:
+  #正常
+  - case_name: "修改购物车中的商品数量"
+    body:
+      id: 1
+      userId: 1
+      products:
+          productId: 1
+          title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+          price: 109.95
+          description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+          category: "men's clothing"
+          image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+          quantity: 5 #数量改为5
+    expected_status: 200
+
+  - case_name: "替换购物车中的商品"
+    body:
+      id: 1
+      userId: 1
+      products:
+        productId: 2 #改为商品ID为2
+        title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+        price: 109.95
+        description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+        category: "men's clothing"
+        image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+        quantity: 5
+    expected_status: 200
+
+  #异常
+  - case_name: "替换物品数据缺少某个字段（title）"
+    body:
+      id: 1
+      userId: 1
+      products:
+        productId: 1
+        price: 109.95
+        description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+        category: "men's clothing"
+        image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+        quantity: 5
+    expected_status: 400
+
+  - case_name: "更新不存在的购物车ID"
+    body:
+      id: 99999999
+      userId: 1
+      products:
+        productId: 1
+        title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops"
+        price: 109.95
+        description: "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday"
+        category: "men's clothing"
+        image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png"
+        quantity: 5
+    expected_status: 400
+
+  - case_name: "替换数据为空"
+    body:
+    expected_status: 400
+
+id_test:
+  - case_name: "正确更新id为1的购物车"
+    id: 1
+    expected_status: 200
+  - case_name: "被更新的购物车id不存在"
+    id: 99999
+    expected_status: 400
+  - case_name: "id为字符串"
+    id: "abc"
+    expected_status: 400

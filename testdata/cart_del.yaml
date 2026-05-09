@@ -1,0 +1,27 @@
+method_test:
+  - case_name: "正确删除购物车"
+    method: "DELETE"
+    expected_status: 200
+
+  - case_name: "使用POST方法删除(异常)"
+    method: "POST"
+    expected_status: 400
+
+id_test:
+  #正常
+  - case_name: "删除存在的购物车"
+    id: 1
+    expected_status: 200
+
+  #异常
+  - case_name: "删除不存在的购物车"
+    id: 9999
+    expected_status: 404
+
+  - case_name: "ID为非法字符串"
+    id: "abc"
+    expected_status: 400
+
+  - case_name: "ID为空"
+    id: ""
+    expected_status: 400
