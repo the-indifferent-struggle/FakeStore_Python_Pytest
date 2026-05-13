@@ -1,0 +1,26 @@
+method_test:
+  - method: "DELETE"
+    expected_status: 200
+
+  - method: "GET"
+    expected_status: 400
+
+  - method: "POST"
+    expected_status: 400
+
+id_test:
+  - case_name: "删除ID为1的用户"
+    id: 1
+    expected_status: 200
+
+  - case_name: "删除不存在的用户ID"
+    id: 999
+    expected_status: 400
+
+  - case_name: "ID参数为字符串"
+    id: "ABC"
+    expected_status: 400
+
+  - case_name: "ID参数为负数(异常)"
+    id: -1
+    expected_status: 400

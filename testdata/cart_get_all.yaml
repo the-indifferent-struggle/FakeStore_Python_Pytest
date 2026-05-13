@@ -1,0 +1,12 @@
+method_test:
+  - method: "GET"
+    expected_status: 200
+  - method: "POST"
+    expected_status: 400
+
+params_test:
+  - param: limit
+    value: 5
+    expected_status: 200
+  - param: abc
+    expected_status: 404

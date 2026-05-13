@@ -1,0 +1,10 @@
+case_test:
+  - case_name: "正确删除商品"
+    id: 1
+    expected_status: 200
+  - case_name: "删除不存在商品"
+    id: 1000
+    expected_status: 400
+  - case_name: "id为字符串的非法请求"
+    id: "ABC"
+    expected_status: 400

@@ -1,0 +1,27 @@
+method_test:
+  - method: "GET"
+    expected_status: 200
+
+  - method: "POST"
+    expected_status: 400
+
+id_test:
+  - case_name: "获取ID为1的用户"
+    id: 1
+    expected_status: 200
+
+  - case_name: "获取不存在的用户ID"
+    id: 999
+    expected_status: 400
+
+  - case_name: "ID为字符串"
+    id: "abc"
+    expected_status: 400
+
+  - case_name: "ID为负数"
+    id: -1
+    expected_status: 400
+
+  - case_name: "ID为空"
+    id:
+    expected_status: 400
